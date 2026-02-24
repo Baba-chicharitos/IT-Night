@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Champ de mot de passe « aimanté »</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="../GRAS/snake.css">
+</head>
+<body>
+<div id="site">
+  <div class="wrap">
+    <div class="card">
+      <h1>Champ de mot de passe </h1>
+      <p class="lead">Clique sur les touches pour composer ton mot de passe. </p>
+
+      <div class="controls">
+        <div class="pwDisplay" id="pwDisplay" aria-live="polite" title="Champ de mot de passe" role="status"></div>
+        <button class="btn" id="clearBtn">Effacer</button>
+        <button class="btn" id="backBtn">Retour</button>
+        <button class="btn primary" id="submitBtn" type="submit">Valider</button>
+      </div>
+
+      <div class="gridWrap">
+        <div class="grid" id="grid" aria-label="Grille de lettres"></div>
+
+        <aside class="sidebar">
+          <div class="hint"><strong>Règles :</strong>
+            <ul>
+              <li>Déplace ta souris sur la grille : les lettres s'éloigneront.</li>
+              <li>Approche-toi rapidement pour "attraper" une lettre puis clique.</li>
+              <li>Si une lettre est trop loin, clique au centre du mouvement pour la surprendre.</li>
+            </ul>
+          </div>
+
+          <div class="kpi">
+            <div class="item"><div>Longueur</div><div id="len">0</div></div>
+            <div class="item"><div>Erreurs</div><div id="errors">0</div></div>
+          </div>
+
+          <small class="note">tips : si tu en as marre utilise la touche <kbd>Tab</kbd> et <kbd>Enter</kbd> pour sélectionner une tuile.</small>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+
+  // Configuration
+  const COLS = 8;
+  const ROWS = 6; // grid cells = COLS * ROWS = 48 tuile en tout 
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');
+
+  // etat de ce quil recupere
+  const gridEl = document.getElementById('grid');
+  const pwDisplay = document.getElementById('pwDisplay');
+  const lenEl = document.getElementById('len');
+  const errorsEl = document.getElementById('errors');
+  let password = '';
+  let errors = 0;
+  const tiles = [];
+
+  // lettre au hasard
+  function randChoice(arr){return arr[Math.floor(Math.random()*arr.length)];}
+  function clamp(v, a, b){return Math.max(a, Math.min(b, v));}
+
+  // creation du tableau de tuiles
+  for(let i=0;i<COLS*ROWS;i++){
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.tabIndex = 0; // pour utiliser tab sur le clavier
+    t.dataset.index = i;
+    // rendomise la lettre qui vas apparaitre
+    t.textContent = randChoice(LETTERS);
+    // replacement de la lettre en animation
+    t.style.transform = `translate(0px,0px)`;
+    gridEl.appendChild(t);
+    tiles.push({el:t,x:0,y:0});
+
+    // clike sur la tuile si elle n'est pas trop loins de sa derniere position
+    t.addEventListener('click', (ev)=>{
+      //mesurer la distance effective entre le centre de la tuile et le clik de souris
+      const r = t.getBoundingClientRect();
+      const cx = r.left + r.width/2; const cy = r.top + r.height/2;
+      const dx = ev.clientX - cx; const dy = ev.clientY - cy;
+      const d = Math.hypot(dx,dy);
+      //si le clique est asser proche accepte la selection
+      if(d < 120){
+        selectTile(t);
+      } else {
+        // sinon, conpte comme une erreur mineure et un deplacement de tuile
+        errors++;
+        errorsEl.textContent = errors;
+        // déplace brièvement la tuile vers la position du clike mais limitée à 80 px
+        const nx = clamp((dx/3), -80, 80);
+        const ny = clamp((dy/3), -80, 80);
+        t.style.transition = 'transform 150ms ease-out';
+        t.style.transform = `translate(${nx}px, ${ny}px)`;
+        setTimeout(()=>{ t.style.transition='transform 500ms cubic-bezier(.2,.9,.3,1)'; t.style.transform='translate(0,0)'; }, 200);
+      }
+    });
+
+    // support clavier
+    t.addEventListener('keydown', (ev)=>{
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectTile(t); }
+    });
+  }
+
+  function selectTile(t){
+    const ch = t.textContent.trim();
+    if(!ch) return;
+    password += ch;
+    updateDisplay();
+    // petite animation puis rendomise la lettre
+    t.style.transition = 'transform 200ms ease, opacity 200ms';
+    t.style.opacity = 0.3;
+    t.style.transform = 'scale(0.85) translateY(-6px)';
+    setTimeout(()=>{
+      t.style.transition = 'transform 400ms cubic-bezier(.2,.9,.3,1), opacity 300ms';
+      t.style.opacity = 1;
+      t.style.transform = 'translate(0,0)';
+      t.textContent = randChoice(LETTERS);
+    }, 220);
+  }
+
+  function updateDisplay(){
+    pwDisplay.innerHTML = '';
+    for(const ch of password){
+      const d = document.createElement('div'); d.className='dot';
+      d.title = ch; // revele la lettre au survol
+      pwDisplay.appendChild(d);
+    }
+    lenEl.textContent = password.length;
+  }
+ // ajout des action pour  les boutons effacer et retour ainsi que valider
+  document.getElementById('clearBtn').addEventListener('click', ()=>{ password=''; updateDisplay(); });
+  document.getElementById('backBtn').addEventListener('click', ()=>{ password = password.slice(0,-1); updateDisplay(); });
+  document.getElementById('submitBtn').addEventListener('click', ()=>{
+    if (!password) {
+        const errorIcon = document.createElement('img');
+        errorIcon.src = "src/nonono.gif";
+        errorIcon.alt = "Erreur";
+        alert('Veuillez saisir un mot de passe avant de valider.').appendChild(errorIcon);
+        return;
+    }
+    alert('Mot de passe soumis : '+password);
+    window.location.href = 'login.html';
+  });
+
+  // Comportement magnétique
+  let mouseX = -9999, mouseY = -9999;
+  let lastMove = performance.now();
+  window.addEventListener('mousemove', (ev)=>{ mouseX = ev.clientX; mouseY = ev.clientY; lastMove = performance.now(); });
+
+  // Sur les appareils tactiles, mapper le toucher à la souris (jamais testé)
+  window.addEventListener('touchmove', (ev)=>{ const t=ev.touches[0]; mouseX=t.clientX; mouseY=t.clientY; lastMove = performance.now(); }, {passive:true});
+
+  // La boucle d'animation éloigne les tuiles de la souris, avec une vitesse et une friction propres à chaque tuile.
+  //(en gros la partie physique )
+  const tileState = tiles.map((t)=>({el:t.el, vx:0, vy:0}))
+  function animate(){
+    const now = performance.now();
+    const dt = Math.min(40, now - lastMove + 16)/16;
+    for(const s of tileState){
+      const r = s.el.getBoundingClientRect();
+      const cx = r.left + r.width/2; const cy = r.top + r.height/2;
+      const dx = cx - mouseX; const dy = cy - mouseY;
+      const dist = Math.hypot(dx,dy);
+      // rayon d'influance
+      const R = 160; // px
+      if(dist < R){
+        // calcule la force de répulsion inversement proportionnelle à la distance
+        const force = (1 - (dist / R)) * 1.6; // multiplicateur de réglage
+        const nx = (dx / (dist||1));
+        const ny = (dy / (dist||1));
+        s.vx += nx * force * 6 * (0.9 + Math.random()*0.2);
+        s.vy += ny * force * 6 * (0.9 + Math.random()*0.2);
+      }
+      // petit jitter aléatoire -> rend le comportement moins prévisible
+      s.vx += (Math.random()-0.5) * 0.2;
+      s.vy += (Math.random()-0.5) * 0.2;
+      // appliquer la friction
+      s.vx *= 0.86; s.vy *= 0.86;
+      // limiter les vitesses pour éviter l'explosion
+      s.vx = clamp(s.vx, -40, 40); s.vy = clamp(s.vy, -40, 40);
+      // calculer une nouvelle transformation
+      const tx = clamp(s.vx, -120, 120);
+      const ty = clamp(s.vy, -120, 120);
+      s.el.style.transform = `translate(${tx}px, ${ty}px)`;
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // petite accessibilité : permettre au clavier de 'chasser' la tuile la plus proche
+  window.addEventListener('keydown', (ev)=>{
+    if(ev.key === 'ArrowRight' || ev.key === 'ArrowLeft' || ev.key==='ArrowDown' || ev.key==='ArrowUp'){
+      ev.preventDefault();
+      // le focus se deplace parmi les tuiles
+      const focused = document.activeElement;
+      const idx = focused && focused.classList && focused.classList.contains('tile') ? Number(focused.dataset.index) : -1;
+      let next = 0;
+      if(idx === -1) next = 0; else {
+        const row = Math.floor(idx / COLS), col = idx % COLS;
+        if(ev.key === 'ArrowRight') next = row*COLS + ((col+1)%COLS);
+        if(ev.key === 'ArrowLeft') next = row*COLS + ((col-1+COLS)%COLS);
+        if(ev.key === 'ArrowDown') next = ((row+1)%ROWS)*COLS + col;
+        if(ev.key === 'ArrowUp') next = ((row-1+ROWS)%ROWS)*COLS + col;
+      }
+      const el = document.querySelector('.tile[data-index="'+next+'"]'); if(el) el.focus();
+    }
+  });
+
+  // affichage initial
+  updateDisplay();
+  </script>
+</div>
+<script src="../GRAS/snake.js"></script>
+</body>
+</html>

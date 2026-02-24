@@ -1,0 +1,30 @@
+:root{--bg:#151613;--panel:#121211;--tile:#7ad81b;--accent:#092343;--muted:green(200,20%,60%)}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial;color:#080808;background:linear-gradient(180deg,#FBFCF6 0%,#d1c9d8 100%)}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+.card{width:900px;max-width:95%;background:linear-gradient(180deg,rgba(0, 0, 0, 0.02),rgba(4, 4, 4, 0.01));border-radius:12px;padding:22px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+h1{margin:0 0 8px;font-size:20px}
+p.lead{margin:0 0 16px;color:var(--muted)}
+
+.controls{border:#000000;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.pwDisplay{flex:1;min-height:44px;background:rgba(255,255,255,0.02);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.pwDisplay .dot{height:10px;width:10px;border-radius:50%;background:rgba(30, 23, 23, 0.825)}
+.btn{background:transparent;border:1px solid rgba(0, 0, 0, 0.851);padding:8px 12px;border-radius:8px;color:#000000;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,#9365f5 ,#a986f6 );border:none}
+
+.gridWrap{display:flex;gap:18px}
+.grid{width:560px;height:420px;background:rgba(145, 70, 70, 0.02);border-radius:10px;padding:14px;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:48px;gap:8px}
+
+.tile{background-color: #181b1f;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#dbdcde;user-select:none;cursor:pointer;position:relative;transition:transform 250ms cubic-bezier(.2,.9,.3,1),box-shadow 120ms}
+.tile:hover{box-shadow:0 6px 20px rgba(12,20,40,0.6)}
+
+.sidebar{width:260px}
+.hint{font-size:13px;color:var(--muted);line-height:1.4}
+.kpi{display:flex;gap:10px;margin-top:12px}
+.kpi .item{flex:1;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;text-align:center}
+
+
+
+small.note{display:block;margin-top:10px;color:var(--muted)}
+
+    /* petit ajustement responsive */
+@media (max-width:900px){.gridWrap{flex-direction:column}.grid{width:100%;height:360px}.sidebar{width:100%}}

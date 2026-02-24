@@ -1,0 +1,114 @@
+/* --- snake.css --- */
+
+/* Animations Globales */
+@keyframes openWindow {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); filter: invert(1); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+    100% { transform: translate(0); filter: invert(0); }
+}
+.glitching { animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite; }
+
+/* Tremblements */
+@keyframes shake1 { 0% { transform: translate(0,0); } 25% { transform: translate(1px,0); } 75% { transform: translate(-1px,0); } 100% { transform: translate(0,0); } }
+@keyframes shake2 { 0% { transform: translate(0,0); } 25% { transform: translate(3px,1px); } 75% { transform: translate(-3px,-1px); } 100% { transform: translate(0,0); } }
+@keyframes shake3 { 0% { transform: translate(0,0); } 25% { transform: translate(6px,3px); } 75% { transform: translate(-6px,-3px); } 100% { transform: translate(0,0); } }
+.shake-lvl-1 { animation: shake1 0.2s linear; }
+.shake-lvl-2 { animation: shake2 0.2s linear; }
+.shake-lvl-3 { animation: shake3 0.2s linear; }
+
+/* Wrapper du Jeu (Caché par défaut) */
+#game-wrapper {
+    display: none; 
+    position: fixed; /* Important pour se mettre par dessus ton site */
+    top: 0; left: 0; width: 100%; height: 100vh;
+    z-index: 9999;
+    flex-direction: column; align-items: center; justify-content: center;
+    background: transparent; /* Le JS gérera le fond */
+    animation: openWindow 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Fenêtre de Jeu */
+.window {
+    width: 680px; 
+    height: auto; 
+    display: flex; flex-direction: column;
+    overflow: hidden; transition: all 0.5s ease; position: relative;
+}
+
+/* THEME MAC */
+.theme-mac .window {
+    background: rgba(245, 245, 245, 0.98); border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5); border: 1px solid #bbb;
+}
+.theme-mac .header {
+    height: 38px; background: linear-gradient(to bottom, #e6e6e6, #dcdcdc);
+    border-bottom: 1px solid #c8c8c8; display: flex; align-items: center; justify-content: center; position: relative;
+}
+.theme-mac .title { color: #444; font-size: 13px; font-weight: 600; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+.theme-mac .controls { display: flex; gap: 8px; position: absolute; left: 15px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 2px rgba(0,0,0,0.2); }
+.close { background: #ff5f56; border: 0.5px solid #e0443e; } 
+.min { background: #ffbd2e; border: 0.5px solid #dea123; } 
+.max { background: #27c93f; border: 0.5px solid #1aab29; }
+
+/* THEME LINUX */
+.theme-linux .window {
+    background: #000; border-radius: 0; border: 2px solid #0f0;
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.15); font-family: 'Courier New', monospace;
+}
+.theme-linux .header { height: 30px; background: #0f0; display: flex; align-items: center; padding-left: 10px; }
+.theme-linux .title { color: #000; font-weight: bold; font-size: 14px; }
+.theme-linux .controls { display: none; }
+
+/* Boutons Header */
+.header-btns { position: absolute; right: 15px; display: flex; gap: 15px; z-index: 10; align-items: center; }
+#sound-btn, #exit-btn { cursor: pointer; font-size: 16px; opacity: 0.6; transition: opacity 0.2s; }
+#sound-btn:hover, #exit-btn:hover { opacity: 1; }
+#exit-btn:hover { color: #ff4444; }
+.theme-linux #sound-btn, .theme-linux #exit-btn { color: #000; font-weight: bold; }
+
+/* Status Bar */
+.status-bar {
+    height: 25px; background: #222; color: #0f0;
+    font-family: 'Courier New', monospace; font-size: 12px;
+    display: flex; align-items: center; padding: 0 10px; border-top: 1px solid #333;
+}
+.theme-mac .status-bar { display: none; }
+.theme-linux .status-bar { display: flex; }
+
+canvas { display: block; background: transparent; }
+
+/* Clavier Virtuel */
+#key-guide {
+    margin-top: 20px; display: flex; gap: 10px; align-items: flex-end; transition: opacity 0.5s; z-index: 101;
+}
+.key-group { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.key-row { display: flex; gap: 5px; }
+.key {
+    width: 50px; height: 50px; border-radius: 8px;
+    background: rgba(255,255,255,0.5); border: 2px solid rgba(0,0,0,0.1);
+    display: flex; justify-content: center; align-items: center;
+    font-weight: bold; color: #555; font-size: 24px; transition: all 0.1s; cursor: pointer;
+    touch-action: manipulation;
+}
+.key:active { transform: scale(0.9); background: #ccc; }
+.theme-linux #key-guide .key { background: #000; border-color: #0f0; color: #0f0; border-radius: 4px; }
+.key.active-key { transform: scale(0.90); background: #333; color: white; border-color: #000; }
+.theme-linux #key-guide .key.active-key { background: #0f0; color: #000; box-shadow: 0 0 10px #0f0; }
+
+/* Overlays (Boot, Win, Game Over) */
+#boot-screen, #win-screen, #game-over-screen {
+    display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 200; flex-direction: column;
+}
+#boot-screen { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 20px; justify-content: flex-end; font-size: 14px; box-sizing: border-box; }
+#win-screen { background: rgba(0,0,0,0.95); justify-content: center; align-items: center; text-align: center; color: #0f0; font-family: 'Courier New', monospace; }
+#win-content { z-index: 210; background: rgba(0,0,0,0.8); padding: 30px; border: 1px solid #0f0; max-width: 80%; }
+#game-over-screen { background: rgba(0,0,0,0.85); color: white; justify-content: center; align-items: center; }

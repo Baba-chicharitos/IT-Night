@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login en Miroir</title>
+  <link rel="stylesheet" href="login.css" />
+  <link rel="stylesheet" href="../GRAS/snake.css">
+</head>
+<body>
+<div id="site">
+  <div class="card">
+    <h1>Crée un Login </h1>
+
+    <label for="user">Identifiant</label>
+    <input type="text" id="user" class="mirrorInput" autocomplete="off" />
+
+    <button id="submitBtn">Connexion</button>
+  </div>
+
+
+  <script>
+    const user = document.getElementById("user");
+
+    // le souci avec un champ miroir c que le curseur est inversé.
+    // mais la on force le curseur à rester à droite pour simuler une écriture normale.
+
+    function reparcurseur(input){
+      const len = input.value.length;
+      input.setSelectionRange(len, len);
+    }
+
+    user.addEventListener("input", ()=> reparcurseur(user));
+
+    document.getElementById("submitBtn").addEventListener("click", ()=>{
+        if (!user.value) {
+            alert('Veuillez saisir un identifiant avant de valider.');
+            return;
+    }
+      alert("Identifiant : " + user.value );
+      window.location.href = '../../index.html';
+    });
+
+    reparcurseur(user);
+  </script>
+</div>
+<script src="../GRAS/snake.js"></script>
+</body>
+</html>

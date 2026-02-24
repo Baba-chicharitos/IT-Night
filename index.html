@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nuit de l'informatique – Linux & Numérique responsable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="page_secondaire/GRAS/snake.css">
+
+    <style>
+      /* ----- Police NIRD ----- */
+      @font-face {
+        font-family: "NIRD";
+        src: url("https://www.onlinewebfonts.com/download/36O4f4825ccb062a5d820dbc27e48be2");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      :root {
+        /* Couleurs de la charte */
+        --bg: #fbfcf6;
+        --bg-alt: #ffffff;
+        --card-bg: #ffffff;
+        --card-bg-soft: #f7f1ff;
+
+        --accent: #9365f5; /* contours / boutons */
+        --accent-soft: rgba(147, 101, 245, 0.15);
+        --accent-strong: #7b4af1;
+
+        --danger: #ff4e7a;
+
+        --text-main: #222222; /* texte principal sombre */
+        --text-muted: #666666;
+
+        --border-soft: rgba(147, 101, 245, 0.4);
+        --shadow-soft: 0 14px 30px rgba(147, 101, 245, 0.25);
+
+        --radius-xl: 20px;
+        --radius-pill: 999px;
+
+        --transition-fast: 0.18s ease-out;
+        --transition-slow: 0.28s ease-out;
+
+        --font-main: "NIRD", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco,
+          Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text-main);
+        font-family: var(--font-main);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* --------- Layout & Nav --------- */
+
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 96px 18px 48px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(12px);
+        background: rgba(251, 252, 246, 0.9);
+        border-bottom: 1px solid rgba(147, 101, 245, 0.15);
+      }
+
+      .nav {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: radial-gradient(
+          circle at 20% 10%,
+          #ffffff 0,
+          #ffcf73 20%,
+          #ff9d3b 45%,
+          #ffc800 70%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
+        font-size: 18px;
+      }
+
+      .logo span {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: #000000;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .brand-title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--text-muted);
+        border: 1px solid transparent;
+        transition: background var(--transition-fast),
+          color var(--transition-fast), border var(--transition-fast),
+          transform var(--transition-fast);
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+        border-color: rgba(147, 101, 245, 0.35);
+        background: rgba(147, 101, 245, 0.06);
+        transform: translateY(-1px);
+      }
+
+      .nav-pill {
+        border-color: rgba(147, 101, 245, 0.7);
+        background: linear-gradient(
+          135deg,
+          rgba(147, 101, 245, 0.12),
+          rgba(147, 101, 245, 0.25)
+        );
+        color: var(--accent) !important;
+        font-weight: 600;
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.4);
+        background: #ffffff;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .nav-toggle span {
+        width: 17px;
+        height: 2px;
+        border-radius: 999px;
+        background: #333333;
+        position: relative;
+      }
+
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 17px;
+        height: 2px;
+        border-radius: 999px;
+        background: #333333;
+      }
+
+      .nav-toggle span::before {
+        top: -5px;
+      }
+
+      .nav-toggle span::after {
+        top: 5px;
+      }
+
+      /* --------- Hero --------- */
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 34px;
+        align-items: center;
+        margin-top: 24px;
+        margin-bottom: 40px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px 4px 4px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.35);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 4px 14px rgba(147, 101, 245, 0.25);
+        color: var(--text-muted);
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+
+      .badge-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: radial-gradient(
+          circle at 30% 0,
+          #ffffff 0,
+          #ff9d3b 20%,
+          #ff4e7a 60%,
+          #9365f5 100%
+        );
+        box-shadow: 0 0 0 2px rgba(147, 101, 245, 0.3),
+          0 0 18px rgba(147, 101, 245, 0.55);
+      }
+
+      .hero-title {
+        font-size: clamp(30px, 5vw, 40px);
+        line-height: 1.06;
+        margin: 0 0 12px;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-title span {
+        background: linear-gradient(120deg, #ff9d3b, #ff4e7a, #9365f5);
+
+        color: white;
+      }
+
+      .hero-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+        max-width: 480px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .btn {
+        border-radius: var(--radius-pill);
+        border: 2px solid var(--accent);
+        padding: 9px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        background: transparent;
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), background var(--transition-fast),
+          border var(--transition-fast), color var(--transition-fast);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #b273ff, #9365f5);
+        color: #ffffff;
+        box-shadow: 0 10px 26px rgba(147, 101, 245, 0.5);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 32px rgba(147, 101, 245, 0.6);
+      }
+
+      .btn-ghost {
+        background: #fbfcf6;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(147, 101, 245, 0.06);
+        transform: translateY(-1px);
+      }
+
+      .btn-icon {
+        font-size: 17px;
+        margin-left: 2px;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .meta-pill {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.4);
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Hero cards */
+
+      .hero-visual {
+        border-radius: 26px;
+        padding: 18px;
+
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-small {
+        border-radius: 16px;
+        background: #ffffff;
+        border: 2px solid rgba(147, 101, 245, 0.5);
+        padding: 12px 13px;
+        box-shadow: 0 10px 20px rgba(147, 101, 245, 0.18);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card-small h3 {
+        font-size: 13px;
+        margin: 0 0 4px;
+      }
+
+      .card-small p {
+        font-size: 11px;
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .chip {
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #fbf5ff;
+        border: 1px solid rgba(147, 101, 245, 0.7);
+        color: var(--accent);
+      }
+
+      .terminal {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 9px 10px;
+        border: 2px solid rgba(147, 101, 245, 0.5);
+        color: #333333;
+        box-shadow: inset 0 0 20px rgba(147, 101, 245, 0.08);
+      }
+
+      .terminal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        opacity: 0.9;
+      }
+
+      .dots {
+        display: flex;
+        gap: 4px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #ff4e7a;
+      }
+
+      .dot:nth-child(2) {
+        background: #ffcf73;
+      }
+
+      .dot:nth-child(3) {
+        background: #73e2a7;
+      }
+
+      .terminal-line {
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .terminal-prompt {
+        color: var(--accent);
+      }
+
+      .terminal-cursor {
+        display: inline-block;
+        width: 7px;
+        height: 11px;
+        margin-left: 3px;
+        border-radius: 1px;
+        background: var(--accent);
+        box-shadow: 0 0 6px rgba(147, 101, 245, 0.7);
+      }
+
+      .badge-floating {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(147, 101, 245, 0.6);
+        color: var(--accent);
+        backdrop-filter: blur(10px);
+      }
+
+      .badge-floating span {
+        font-size: 13px;
+      }
+
+      /* --------- Sections --------- */
+
+      section {
+        margin-bottom: 40px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-sub {
+        font-size: 13px;
+        color: var(--text-muted);
+        max-width: 380px;
+        line-height: 1.5;
+      }
+
+      .pill-tag {
+        font-size: 11px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.5);
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        background: rgba(147, 101, 245, 0.06);
+      }
+
+      .grid-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        border-radius: var(--radius-xl);
+        background: var(--card-bg);
+        border: 2px solid var(--border-soft);
+        padding: 16px 15px 14px;
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--transition-slow),
+          box-shadow var(--transition-slow), border var(--transition-slow),
+          background var(--transition-slow);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        opacity: 0;
+        background: radial-gradient(
+          circle at top right,
+          rgba(147, 101, 245, 0.16),
+          transparent 60%
+        );
+        transition: opacity var(--transition-slow);
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px rgba(147, 101, 245, 0.35);
+        border-color: rgba(147, 101, 245, 0.9);
+        background: var(--card-bg-soft);
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .card-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .card-badge {
+        font-size: 10px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.7);
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        background: rgba(147, 101, 245, 0.06);
+      }
+
+      .card-body {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--text-muted);
+        gap: 10px;
+      }
+
+      .progress {
+        position: relative;
+        height: 4px;
+        border-radius: 999px;
+        background: #ece5ff;
+        overflow: hidden;
+        flex: 1;
+      }
+
+      .progress-bar {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #b273ff, #9365f5);
+        width: var(--value, 60%);
+      }
+
+      .pill-soft {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #fbf5ff;
+        border: 1px solid rgba(147, 101, 245, 0.7);
+        color: var(--accent);
+      }
+
+      /* MAC section */
+
+      .card-mac {
+        background: #ffffff;
+        border-color: rgba(255, 141, 141, 0.8);
+      }
+
+      .card-mac:hover {
+        border-color: rgba(255, 100, 100, 1);
+        box-shadow: 0 20px 40px rgba(255, 150, 150, 0.45);
+        background: #fff5f7;
+      }
+
+      .mac-emoji {
+        font-size: 18px;
+        margin-right: 6px;
+      }
+
+      .warning {
+        font-size: 11px;
+        color: #b91c1c;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .warning-icon {
+        font-size: 12px;
+      }
+
+      .link-button {
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        border: 1px dashed rgba(255, 99, 132, 0.9);
+        background: #ffffff;
+        color: #b91c1c;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border var(--transition-fast),
+          background var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .link-button:hover {
+        background: #ffe4e8;
+        border-style: solid;
+        transform: translateY(-1px);
+        text-decoration: none;
+      }
+
+      /* Ultra secrets */
+
+      .card-secrets {
+        background: #ffffff;
+        border-color: rgba(147, 101, 245, 0.9);
+      }
+
+      .card-secrets:hover {
+        border-color: rgba(147, 101, 245, 1);
+        box-shadow: 0 22px 45px rgba(147, 101, 245, 0.5);
+      }
+
+      .secret-label {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .secret-icon {
+        font-size: 16px;
+      }
+
+      /* Profil section */
+
+      .profil-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .profil-card {
+        background: #ffffff;
+        border-radius: var(--radius-xl);
+        border: 2px solid rgba(147, 101, 245, 0.6);
+        padding: 16px 15px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .profil-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+      }
+
+      .profil-row strong {
+        color: var(--text-main);
+        font-weight: 500;
+      }
+
+      .bar-horizontal {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #f2ecff;
+        overflow: hidden;
+        margin-top: 4px;
+        margin-bottom: 8px;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #b273ff, #9365f5);
+        width: var(--value, 50%);
+      }
+
+      .profil-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+        font-size: 11px;
+      }
+
+      .profil-tag {
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.7);
+        background: #fbf5ff;
+        color: var(--accent);
+      }
+
+      .profil-note {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+
+      .profil-summary {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* --------- Footer --------- */
+
+      footer {
+        margin-top: auto;
+        border-top: 1px solid rgba(147, 101, 245, 0.3);
+        background: #fbfcf6;
+      }
+
+      .footer-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 18px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      .footer-badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 101, 245, 0.6);
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .footer-badge span {
+        font-size: 12px;
+      }
+
+      #retro-3d-container {
+        width: 100%; /* taille de la zone 3D */
+        height: 300px;
+        z-index: 10;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+
+      /* Scroll progress */
+      .progress-barrrreee {
+        position: fixed;
+        top: 0;
+        width: 0;
+        height: 12px;
+        z-index: 9999999999;
+        background: url("src/ice.jpg");
+        animation: progress 1s linear infinite;
+        border-radius: 5px;
+        opacity: 0.5;
+      }
+      .herroo {
+        width: 100%;
+        height: 100vh;
+      }
+
+      .resister {
+        font-size: 200px;
+        font-weight: 800;
+        text-align: center;
+        margin-top: 200px;
+        color: var(--accent-strong);
+      }
+
+      .resisterul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 40px;
+      }
+
+      .resisterli {
+        font-size: 24px;
+        color: var(--text-main);
+        font-weight: 500;
+      }
+
+      /* --------- Responsive --------- */
+
+      @media (max-width: 840px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero-visual {
+          order: -1;
+        }
+
+        .grid-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .profil-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          padding-top: 80px;
+        }
+
+        .nav-links {
+          position: fixed;
+          inset: 52px 14px auto 14px;
+          flex-direction: column;
+          align-items: stretch;
+          padding: 10px 10px 8px;
+          border-radius: 16px;
+          border: 1px solid rgba(147, 101, 245, 0.4);
+          background: #ffffff;
+          box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+          transform-origin: top center;
+          transform: scaleY(0.7);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity var(--transition-fast),
+            transform var(--transition-fast);
+        }
+
+        .nav-links a {
+          padding: 8px 10px;
+        }
+
+        .nav-links.open {
+          opacity: 1;
+          pointer-events: auto;
+          transform: scaleY(1);
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .hero {
+          margin-top: 18px;
+        }
+
+        .grid-cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+
+    <!--Accès à snake-->
+    <div id="site">
+    <!----------------->
+    
+
+    <!-- NAV -->
+    <div class="progress-barrrreee" id="progress-barrrreee">
+      <div class="pinguin" id="pinguin"></div>
+    </div>
+    <header id="header">
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="logo" aria-hidden="true">
+            <span>🐧</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Nuit de l'informatique</span>
+            <span class="brand-sub"
+              >Linux · Informatique pour tous · Éco-responsable</span
+            >
+          </div>
+        </div>
+
+        <button class="nav-toggle" aria-label="Ouvrir le menu">
+          <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="https://github.com/mGuillermoSanchez/nuitdelinfo" target="_blank" class="nav-pill">Code source</a>
+          <a href="#sobriete">Sobriété numérique</a>
+          <a href="#mac">Anti-Privé</a>
+          <a href="#secrets">Techniques secrètes</a>
+          <a href="#profil">Analyse de profil</a>
+          <a href="#contact" class="nav-pill">Infos pratiques</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="herroo">
+      <h1 class="resister">RÉSISTER</h1>
+      <ul class="resisterul">
+        <li class="resisterli">Souverain</li>
+        <li class="resisterli">Libre</li>
+        <li class="resisterli">Durable</li>
+      </ul>
+    </section>
+
+    <main class="page">
+      <!-- HERO -->
+      <section aria-labelledby="hero-title">
+        <div class="hero">
+          <div>
+            <div class="badge">
+              <div class="badge-dot"></div>
+              Nuit de l'informatique · Linux &amp; co
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              Une soirée <span>100&nbsp;% libre</span> pour découvrir Linux,
+              bidouiller et parler numérique responsable.
+            </h1>
+
+            <p class="hero-sub">
+              Ateliers d’initiation, mini-conférences, défis, démontages de
+              machines… On vous montre que l’informatique, c’est pour tout le
+              monde, pas seulement pour les “geeks barbus”.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#sobriete" class="btn btn-primary">
+                Découvrir le programme <span class="btn-icon">➜</span>
+              </a>
+              <a href="#profil" class="btn btn-ghost">
+                Scanner notre profil Linux <span class="btn-icon">🧪</span>
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-pill">Démos Linux en continu</div>
+              <div class="meta-pill">Stations d’essai &amp; jeux libres</div>
+              <div class="meta-pill">Stand sobriété numérique</div>
+            </div>
+          </div>
+
+          <aside
+            class="hero-visual"
+            aria-label="Carte des ateliers de la nuit de l'informatique"
+          >
+            <div id="retro-3d-container"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SOBRIETE NUMERIQUE -->
+      <section id="sobriete" aria-labelledby="sobriete-title">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="sobriete-title">
+              Sobriété numérique
+            </h2>
+            <p class="section-sub">
+              Comprendre l’impact environnemental du numérique, sans moraliser,
+              avec des conseils concrets, ludiques et applicables dès le
+              lendemain de la soirée.
+            </p>
+          </div>
+          <div class="pill-tag">Ateliers · Débat · Démonstrations</div>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">1. L’empreinte de nos clics</h3>
+              <span class="card-badge">Intro</span>
+            </div>
+            <p class="card-body">
+              Une carte claire pour visualiser l’impact d’un mail, d’un
+              streaming ou d’un stockage dans le cloud. Objectif : comprendre
+              sans paniquer.
+            </p>
+            <div class="card-footer">
+              <span>Empreinte CO₂</span>
+              <div class="progress" role="img" aria-label="Impact visuel">
+                <div class="progress-bar" style="--value: 35%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">2. Éco-gestes faciles</h3>
+              <span class="card-badge">Atelier</span>
+            </div>
+            <p class="card-body">
+              Paramétrer son navigateur, nettoyer ses mails, allonger la durée
+              de vie d’un PC… avec des fiches pratiques à emporter.
+            </p>
+            <div class="card-footer">
+              <span>Score “facilité”</span>
+              <div class="progress">
+                <div class="progress-bar" style="--value: 80%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">3. Linux &amp; sobriété</h3>
+              <span class="card-badge">Focus</span>
+            </div>
+            <p class="card-body">
+              Comment un vieux PC devient une machine de guerre sous Linux :
+              réemploi, distributions légères et logiciels libres pour prolonger
+              la vie du matériel.
+            </p>
+            <div class="card-footer">
+              <span>PC sauvés du placard</span>
+              <span class="pill-soft">♻ +∞ potentiels</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ANTI-MAC COMIQUE -->
+      <section id="mac" aria-labelledby="mac-title">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="mac-title">
+              Le déconseil des produits privés 
+            </h2>
+            <p class="section-sub">
+              Parce qu’on peut parler sérieusement de liberté numérique… en se
+              moquant gentiment des appareils qui coûtent un demi-rein.
+            </p>
+          </div>
+          <div class="pill-tag">Parodie · Auto-dérision</div>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card card-mac">
+            <div class="card-header">
+              <h3 class="card-title">
+                <span class="mac-emoji">🍏</span> Fable d’un Mac prisonnier
+              </h3>
+              <span class="card-badge">Sketch vidéo</span>
+            </div>
+            <p class="card-body">
+              Une petite histoire d’un ordinateur qui ne peut rien installer
+              sans demander la permission, même pour changer son fond d’écran…
+            </p>
+            <div class="card-footer">
+              <span class="warning">
+                <span class="warning-icon">⚠</span> Contient des traces de troll
+              </span>
+              <a href="page_secondaire/LAJOINIE/index.html" class="link-button">
+                Voir le déconseil complet <span>➜</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card-mac">
+            <div class="card-header">
+              <h3 class="card-title">Budget : Mac vs Linux</h3>
+              <span class="card-badge">Carte comparatif</span>
+            </div>
+            <p class="card-body">
+              Une carte simple et drôle pour comparer combien de soirées pizzas,
+              de livres ou de composants on peut acheter en choisissant Linux.
+            </p>
+            <div class="card-footer">
+              <span>Indice “rapport qualité/prix”</span>
+              <div class="progress">
+                <div class="progress-bar" style="--value: 90%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-mac">
+            <div class="card-header">
+              <h3 class="card-title">Le mur des arguments débiles</h3>
+              <span class="card-badge">Interactif</span>
+            </div>
+            <p class="card-body">
+              “Linux c’est que pour les hackers”, “sur Mac tout marche tout
+              seul”… On collecte les pires phrases et on les démonte une par
+              une.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TECHNIQUES ULTRA SECRÈTES -->
+      <section id="secrets" aria-labelledby="secrets-title">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="secrets-title">
+              Techniques ultra secrètes de transition numérique
+            </h2>
+            <p class="section-sub">
+              Bon, en vrai, ce n’est pas si secret… mais on a regroupé dans une
+              seule carte toutes nos bonnes pratiques pour une transition
+              numérique plus éco-responsable.
+            </p>
+          </div>
+          <div class="pill-tag">Guide caché</div>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card card-secrets">
+            <div class="card-header">
+              <h3 class="card-title">
+                <span class="secret-icon">🕵️‍♀️</span> Plan de bataille
+                éco-numérique
+              </h3>
+              <span class="card-badge">Carte maîtresse</span>
+            </div>
+            <p class="card-body">
+              Une vue d’ensemble : matériel, logiciels, usages, stockage… avec
+              un chemin clair pour passer progressivement à des pratiques plus
+              sobres.
+            </p>
+            <div class="card-footer">
+              <span class="secret-label"
+                >Classified · Niveau pingouin ninja</span
+              >
+              <a
+                href="page_secondaire/CHATRIS/main.html"
+                class="link-button"
+                style="border-color: rgba(56, 189, 248, 0.9); color: #e0f2fe"
+              >
+                Débloquer le guide secret <span>🔐</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card-secrets">
+            <div class="card-header">
+              <h3 class="card-title">Recettes “low-tech” pour le quotidien</h3>
+              <span class="card-badge">Kit pratique</span>
+            </div>
+            <p class="card-body">
+              Des fiches prêtes à l’emploi : comment choisir son matériel,
+              configurer son OS, limiter le gâchis d’énergie… sans devenir
+              extrémiste du câble.
+            </p>
+            <div class="card-footer">
+              <span>Applicables dès demain</span>
+              <div class="progress">
+                <div class="progress-bar" style="--value: 75%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-secrets">
+            <div class="card-header">
+              <h3 class="card-title">Pack “club / association / école”</h3>
+              <span class="card-badge">Pour aller plus loin</span>
+            </div>
+            <p class="card-body">
+              Une proposition de chemin tout tracé pour les structures : quelles
+              étapes, quels outils libres, quels réflexes pour impliquer tout le
+              monde.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ANALYSE DE NOTRE PROFIL -->
+      <section id="profil" aria-labelledby="profil-title">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="profil-title">
+              Analyse de notre profil
+            </h2>
+            <p class="section-sub">
+              Qui sommes-nous pour parler de Linux et de numérique responsable ?
+              Une petite carte d’identité collective, transparente (et un peu
+              geek).
+            </p>
+          </div>
+          <div class="pill-tag">Profil · Compétences · Valeurs</div>
+        </div>
+
+        <div class="profil-layout">
+          <article class="profil-card">
+            <h3 style="margin: 0 0 10px; font-size: 14px">
+              Profil de l’équipe
+            </h3>
+
+            <div class="profil-row">
+              <span>Expérience Linux</span>
+              <span><strong>7+ ans</strong> en moyenne</span>
+            </div>
+            <div class="bar-horizontal">
+              <div class="bar-fill" style="--value: 85%"></div>
+            </div>
+
+            <div class="profil-row">
+              <span>Animation / pédagogie</span>
+              <span><strong>Ateliers, clubs, cours</strong></span>
+            </div>
+            <div class="bar-horizontal">
+              <div class="bar-fill" style="--value: 70%"></div>
+            </div>
+
+            <div class="profil-row">
+              <span>Engagement éco-responsable</span>
+              <span><strong>Projets concrets</strong></span>
+            </div>
+            <div class="bar-horizontal">
+              <div class="bar-fill" style="--value: 78%"></div>
+            </div>
+
+            <div class="profil-tags">
+              <span class="profil-tag">🐧 Install parties</span>
+              <span class="profil-tag">💿 Récup’ de vieux PC</span>
+              <span class="profil-tag">🧩 Ateliers débutants</span>
+              <span class="profil-tag">🌱 Sensibilisation</span>
+              <span class="profil-tag">🎮 Jeux libres</span>
+            </div>
+
+            <p class="profil-note">
+              Notre objectif :
+              <strong>rendre l’informatique accessible</strong>, sans jargon
+              inutile, avec le sourire, et montrer que chacun peut reprendre la
+              main sur ses outils.
+            </p>
+          </article>
+
+          <article class="profil-card">
+            <h3 style="margin: 0 0 10px; font-size: 14px">
+              Ce que vous pouvez analyser… sur vous
+            </h3>
+            <p class="profil-summary">
+              Pendant la soirée, on vous proposera une petite
+              <strong>auto-analyse de profil numérique</strong> :
+            </p>
+            <ul
+              style="
+                padding-left: 17px;
+                margin: 8px 0 8px;
+                font-size: 13px;
+                color: var(--text-muted);
+              "
+            >
+              <li>
+                Votre usage : plutôt “confort”, “créa”, “jeu”, “minimale”…
+              </li>
+              <li>
+                Votre niveau de dépendance au cloud &amp; services fermés.
+              </li>
+              <li>
+                Les marges de manœuvre pour alléger votre empreinte numérique.
+              </li>
+            </ul>
+            <p class="profil-summary">
+              Le tout, résumé en une <strong>carte de profil</strong> (avec des
+              barres, des pingouins et des couleurs, évidemment) que vous
+              pourrez garder en souvenir.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT / INFOS -->
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="contact-title">
+              Infos pratiques &amp; contact
+            </h2>
+            <p class="section-sub">
+              Horaires, lieu, matériel à apporter, inscription éventuelle… tout
+              sera rappelé ici (ou via un lien) pour que personne ne se perde en
+              route.
+            </p>
+          </div>
+          <div class="pill-tag">Logistique</div>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Horaires &amp; lieu</h3>
+              <span class="card-badge">Organisation</span>
+            </div>
+            <p class="card-body">
+              Indiquez ici l’adresse, les horaires de début/fin, et les salles
+              où se déroulent les différents ateliers. Idéalement sous forme de
+              petite carte ou plan simplifié.
+            </p>
+            <div class="card-footer">
+              <span>Accès</span>
+              <span class="pill-soft">🚲 🚌 🚶 Favorisés</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Ce que vous pouvez apporter</h3>
+              <span class="card-badge">Optionnel</span>
+            </div>
+            <p class="card-body">
+              Votre PC portable (même vieux), des clés USB vides, des questions,
+              des idées de projets, et surtout : de la curiosité.
+            </p>
+            <div class="card-footer">
+              <span>Matériel perso</span>
+              <div class="progress">
+                <div class="progress-bar" style="--value: 65%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Nous contacter</h3>
+              <span class="card-badge">Mail / Réseaux</span>
+            </div>
+            <p class="card-body">
+              Ajoutez ici votre adresse mail, serveur Matrix, lien Mastodon, ou
+              toute autre façon de nous joindre avant / après la soirée.
+            </p>
+            <div class="card-footer">
+              <span>Contact</span>
+              <span class="pill-soft">✉ maximeguisan@gmail.com</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          © <span id="year"></span> · Nuit de l’informatique ·
+          <strong>Linux &amp; numérique responsable pour tous</strong>
+        </div>
+        <div>
+          © <span id="year"></span> · ANDRES FAN CLUB Maxime · Maxime GUILLERMO, Baptiste SERRANO, Mattéo GRAS, Noa CHATRIS, Ryan LAJOINIE, Lucas HAGEN GIMENO
+        </div>
+        <div class="footer-links">
+          <div class="footer-badge">
+            <span>🐧</span>
+            <span>Powered by Linux &amp; logiciels libres</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.onscroll = function () {
+        scrollIndicator();
+      };
+
+      scrollIndicator = () => {
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+
+        const scrolled = (winScroll / height) * 100;
+
+        //console.log(scrolled);
+
+        document.getElementById("progress-barrrreee").style.width =
+          scrolled + "%";
+      };
+      // Année dynamique
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Menu mobile
+      const navToggle = document.querySelector(".nav-toggle");
+      const navLinks = document.getElementById("navLinks");
+
+      navToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      // Fermer le menu après clic sur un lien (mobile)
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+        });
+      });
+    </script>
+
+    <!-- THREE.JS + GLTFLOADER + LOGIQUE "RETRO COMPUTER" -->
+    <script type="module">
+      import * as THREE from "three";
+      import { GLTFLoader } from "https://unpkg.com/three@0.165.0/examples/jsm/loaders/GLTFLoader.js";
+      import { OrbitControls } from "https://unpkg.com/three@0.165.0/examples/jsm/controls/OrbitControls.js";
+
+      // ----- Variables de base -----
+      let scene, camera, renderer, controls, retroModel;
+      const container = document.getElementById("retro-3d-container");
+
+      init();
+      animate();
+
+      function init() {
+        // Scène
+        scene = new THREE.Scene();
+        scene.background = null; // fond transparent
+
+        // Caméra
+        const fov = 40;
+        const aspect = container.clientWidth / container.clientHeight;
+        const near = 0.1;
+        const far = 100;
+        camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+        camera.position.set(4, 1.6, 3); // un peu plus près pour le petit container
+
+        // Renderer
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        container.appendChild(renderer.domElement);
+
+        // Lumières
+        const ambient = new THREE.AmbientLight(0xffffff, 8);
+        scene.add(ambient);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+        dirLight.position.set(3, 5, 2);
+        scene.add(dirLight);
+
+        const rimLight = new THREE.DirectionalLight(0xffffff, 0.3);
+        rimLight.position.set(-3, 2, -2);
+        scene.add(rimLight);
+
+        // ❌ On retire complètement le "sol" gris :
+        // (planeGeo / planeMat / plane)
+
+        // Contrôles souris
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.enablePan = false;
+        controls.minDistance = 2;
+        controls.maxDistance = 6;
+        controls.maxPolarAngle = Math.PI / 2.1;
+
+        // Chargement du modèle GLTF
+        // Chargement du modèle GLTF
+        const loader = new GLTFLoader();
+        loader.load(
+          "retro_computer/scene.gltf",
+          (gltf) => {
+            retroModel = gltf.scene;
+
+            // Mise à l’échelle / position
+            retroModel.scale.set(1.1, 1.1, 1.1);
+            retroModel.position.set(0, -0.3, 0);
+
+            // Angle de départ
+            retroModel.rotation.y = Math.PI / 4;
+
+            // 👉 Forcer les matériaux : double face + opaques
+            retroModel.traverse((child) => {
+              if (child.isMesh) {
+                const materials = Array.isArray(child.material)
+                  ? child.material
+                  : [child.material];
+
+                materials.forEach((m) => {
+                  if (!m) return;
+                  m.side = THREE.DoubleSide;
+                  m.transparent = false; // on coupe toute transparence
+                  m.opacity = 1.0; // bien opaque
+                  m.depthWrite = true;
+                  m.depthTest = true;
+                  m.alphaTest = 0.0;
+                  m.needsUpdate = true;
+                });
+              }
+            });
+
+            scene.add(retroModel);
+          },
+          undefined,
+          (error) => {
+            console.error("Erreur de chargement du modèle GLTF :", error);
+          }
+        );
+
+        // Resize responsive
+        window.addEventListener("resize", onWindowResize);
+      }
+
+      function onWindowResize() {
+        const width = container.clientWidth;
+        const height = container.clientHeight || 190;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // 🔁 Rotation 360° continue
+        if (retroModel) {
+          retroModel.rotation.y += 0.01; // ~0.57° par frame
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+    </script>
+    </div>
+    <script src="page_secondaire/GRAS/snake.js"></script>
+  </body>
+</html>

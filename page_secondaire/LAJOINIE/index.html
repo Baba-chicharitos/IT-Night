@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rube Goldberg : Logiciel Libre vs Privateur</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../GRAS/snake.css">
+</head>
+<body>
+    <div id="site">
+    <div class="rube-goldberg-container">
+        
+        <button id="startButton" onclick="startComparison()">
+            Lancer la Tâche Simple (Installer un Éditeur de Texte)
+        </button>
+
+        <audio id="failSound" src="sounds/fail_bug.mp3"></audio>
+        <audio id="successSound" src="sounds/success_chime.mp3"></audio>
+
+        <div class="machines-wrapper">
+            
+            <div id="proprietaryPath" class="path proprietary-color">
+                <h2>🔒 Logiciel Privateur (Complexité, Coût)</h2>
+                
+                <div class="progress-bar-container">
+                    <div id="proprietaryBar" class="progress-bar"></div>
+                </div>
+                
+                <div class="status-box">
+                    <p class="status-message" id="proprietaryStatus">En attente...</p>
+                    <div id="costMonitor" class="monitor">Coût Total: <span>0.00 €</span></div>
+                </div>
+
+                <div id="licensePopup" class="popup hidden">
+                    <h3>Nouvelle Licence Requise</h3>
+                    <p>Acceptez-vous de payer 4.99€/mois pour continuer ?</p>
+                    <button onclick="continueProprietary('license', true)">J'accepte et je continue</button>
+                    <button onclick="continueProprietary('license', false)">Je refuse (Échec)</button>
+                </div>
+
+                <div id="freemiumPopup" class="popup hidden">
+                    <h3>Fonctionnalité PRO manquante</h3>
+                    <p>Mettez à niveau pour débloquer l'étape suivante, sinon la progression sera ralentie.</p>
+                    <button onclick="continueProprietary('freemium', true)">Payer 19.99 € (Débloquer)</button>
+                    <button onclick="continueProprietary('freemium', false)">Continuer lentement</button>
+                </div>
+                
+                <div id="obsolescencePopup" class="popup hidden">
+                    <h3>Mise à Jour du Matériel</h3>
+                    <p>Votre matériel est-il compatible avec la dernière version ?</p>
+                    <button onclick="continueProprietary('obsolescence', true)">Oui, mon PC est neuf</button>
+                    <button onclick="continueProprietary('obsolescence', false)">Non, je garde mon vieux PC (Échec)</button>
+                </div>
+
+                <div id="trackingPopup" class="popup hidden">
+                    <h3>Collecte de Données Requise</h3>
+                    <p>Autoriser l'accès à vos données pour 'améliorer l'expérience utilisateur' ?</p>
+                    <button onclick="continueProprietary('tracking', true)">J'accepte (continue normalement)</button>
+                    <button onclick="continueProprietary('tracking', false)">Je refuse (continue lentement)</button>
+                </div>
+
+            </div>
+
+            <div id="freePath" class="path free-color">
+                <h2>🔓 Logiciel Libre (Efficacité, Liberté)</h2>
+                
+                <div class="progress-bar-container">
+                    <div id="freeBar" class="progress-bar"></div>
+                </div>
+
+                <div class="status-box">
+                    <p class="status-message" id="freeStatus">Prêt à l'action immédiate.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="finalResult" class="result-area hidden">
+            <h1 id="resultTitle"></h1>
+            <p id="resultMessage"></p>
+            <button"><a href="../../index.html">Retour</a></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    </div>
+    <script src="../GRAS/snake.js"></script>
+</body>
+</html>

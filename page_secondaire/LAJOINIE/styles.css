@@ -1,0 +1,139 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+}
+
+.rube-goldberg-container {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+    padding: 30px;
+}
+
+#startButton {
+    padding: 15px 30px;
+    font-size: 1.3em;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    margin-bottom: 30px;
+}
+#startButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.machines-wrapper {
+    display: flex;
+    justify-content: space-between;
+}
+
+.path {
+    width: 48%;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.proprietary-color {
+    background-color: #ffebe6;
+    border: 3px solid #cc0000;
+}
+
+.free-color {
+    background-color: #e6ffe6;
+    border: 3px solid #4CAF50;
+}
+
+/* Barres de Progression */
+.progress-bar-container {
+    width: 100%;
+    height: 30px;
+    background-color: #ddd;
+    border-radius: 5px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s linear;
+}
+
+#proprietaryBar {
+    background-color: #cc0000;
+}
+
+#freeBar {
+    background-color: #4CAF50;
+    /* La transition de la barre libre est très rapide */
+    transition: width 0.1s linear; 
+}
+
+/* Statut et Moniteurs */
+.status-box {
+    min-height: 100px;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    text-align: left;
+}
+.status-message {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.monitor {
+    font-size: 0.9em;
+    color: #666;
+}
+#costMonitor span {
+    color: #cc0000;
+    font-weight: bold;
+}
+
+/* Pop-ups (Éléments Rube Goldberg qui bloquent la progression) */
+.popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 3px solid #333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    text-align: center;
+}
+.popup button {
+    margin: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+.popup h3 {
+    margin-top: 0;
+    color: #cc0000;
+}
+
+/* Résultat Final */
+.result-area {
+    margin-top: 30px;
+    padding: 30px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+}
+.hidden {
+    display: none;
+}

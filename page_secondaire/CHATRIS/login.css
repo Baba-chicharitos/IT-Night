@@ -1,0 +1,59 @@
+body{
+    margin:0;
+     height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#FBFCF6;
+      font-family:Arial, Helvetica, sans-serif;
+      color:#9365f5;
+    }
+    .card{
+      background:#FBFCF6;
+      padding:30px;
+      padding-right: 50px;
+      border-radius:12px;
+      width:350px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.4);
+      border: 1px solid #9365f5 ;
+      
+    }
+    h1{margin-top:0;font-size:22px;text-align:center;}
+    label{display:block;margin:16px 0 6px;font-size:15px;}
+
+    .mirrorInput{
+      width:100%;
+      padding:10px 14px;
+      font-size:17px;
+      background:#FBFCF6;
+      color:#9365f5;
+      border:1px solid #9365f5;
+      border-radius:8px;
+      outline:none;
+      transform:scaleX(-1); /* miroir */
+    }
+    .mirrorPass{
+      width:100%;
+      padding:10px 14px;
+      font-size:17px;
+      background:#0d1020;
+      color:white;
+      border:1px solid #2d3250;
+      border-radius:8px;
+      outline:none;
+      transform:scaleX(-1); /* miroir */
+      letter-spacing:4px;
+    }
+
+    button{
+      margin-top:20px;
+      width:100%;
+      padding:12px;
+      font-size:16px;
+      background:linear-gradient(90deg,#9365f5,#a986f6);
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      color:white;
+    }
